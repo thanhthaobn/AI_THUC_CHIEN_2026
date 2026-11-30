@@ -43,17 +43,3 @@ export const SeedDataSchema = z.object({
   team: TeamInfoSchema,
   members: z.array(TeamMemberSchema).min(1),
 });
-
-export const MembersResponseSchema = z.object({
-  team: TeamInfoSchema,
-  items: z.array(TeamMemberSchema),
-  total: z.number().int().nonnegative(),
-});
-
-export type MembersResponse = z.infer<typeof MembersResponseSchema>;
-
-export const MemberDetailResponseSchema = z.object({
-  item: TeamMemberSchema,
-});
-
-export type MemberDetailResponse = z.infer<typeof MemberDetailResponseSchema>;

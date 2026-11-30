@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { AlertCircle, RefreshCw } from "lucide-react";
+import { API_BASE_URL } from "@/lib/config";
 import { MembersResponseSchema, TeamMember } from "@/lib/schemas";
 import { MemberCard } from "./MemberCard";
 import { MemberDetailModal } from "./MemberDetailModal";
@@ -19,7 +20,7 @@ export function TeamMembersSection() {
     setErrorMessage(null);
 
     try {
-      const response = await fetch("/api/members");
+      const response = await fetch(`${API_BASE_URL}/api/members`);
       if (!response.ok) {
         throw new Error(`HTTP ${response.status}`);
       }

@@ -2,9 +2,9 @@ import { fireEvent, render, screen, waitFor, within } from "@testing-library/rea
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { HeroSection } from "@/components/HeroSection";
 import { TeamMembersSection } from "@/components/TeamMembersSection";
-import seedData from "../../../docs/data/team-members.seed.json";
+import seedData from "../../../../docs/data/team-members.seed.json";
 
-describe("Team Website UI", () => {
+describe("FE Team Website UI", () => {
   afterEach(() => {
     vi.restoreAllMocks();
   });
@@ -15,9 +15,7 @@ describe("Team Website UI", () => {
     expect(
       screen.getByRole("heading", { name: /AI Thực Chiến Team/i })
     ).toBeInTheDocument();
-    expect(
-      screen.getByText(/Build Fast, Ship Clean/i)
-    ).toBeInTheDocument();
+    expect(screen.getByText(/Build Fast, Ship Clean/i)).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: /Khám phá thành viên/i })
     ).toHaveAttribute("href", "#team-members");
@@ -27,7 +25,7 @@ describe("Team Website UI", () => {
   });
 
   it("shows loading state, renders 4 member cards, filters by role, and opens detail modal", async () => {
-    vi.spyOn(globalThis, "fetch").mockResolvedValue({
+    const fetchMock = vi.spyOn(globalThis, "fetch").mockResolvedValue({
       ok: true,
       json: async () => ({
         team: seedData.team,
@@ -46,20 +44,18 @@ describe("Team Website UI", () => {
       expect(screen.getByText("Thanh Thảo")).toBeInTheDocument();
     });
 
+    expect(fetchMock).toHaveBeenCalledWith("http://localhost:4000/api/members");
     expect(screen.getByText("Minh Anh")).toBeInTheDocument();
     expect(screen.getByText("Hoàng Nam")).toBeInTheDocument();
     expect(screen.getByText("Tuấn Kiệt")).toBeInTheDocument();
 
-    // Filter by FE
     fireEvent.click(screen.getByRole("button", { name: "FE" }));
     expect(screen.getByText("Hoàng Nam")).toBeInTheDocument();
     expect(screen.queryByText("Thanh Thảo")).not.toBeInTheDocument();
 
-    // Reset to All
     fireEvent.click(screen.getByRole("button", { name: "All" }));
     expect(screen.getByText("Thanh Thảo")).toBeInTheDocument();
 
-    // Open detail modal for first member
     const detailButtons = screen.getAllByRole("button", {
       name: /Xem chi tiết/i,
     });
@@ -73,7 +69,7 @@ describe("Team Website UI", () => {
     ).toHaveAttribute("href", "mailto:thanhthao725218@gmail.com");
   });
 
-  it("displays friendly error state and retries when API fails", async () => {
+  it("displays friendly error state and retries when BE API fails", async () => {
     const fetchMock = vi
       .spyOn(globalThis, "fetch")
       .mockRejectedValueOnce(new Error("Network error"))

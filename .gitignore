@@ -1,16 +1,17 @@
 # Dependencies
-node_modules/
+**/node_modules/
 .pnp
 .pnp.js
 
-# Next.js
-.next/
-out/
-build/
-dist/
+# Build outputs
+**/.next/
+**/out/
+**/build/
+**/dist/
+**/tsconfig.tsbuildinfo
 
 # Environment & Logs
-.env*.local
+**/.env*.local
 *.log
 npm-debug.log*
 
