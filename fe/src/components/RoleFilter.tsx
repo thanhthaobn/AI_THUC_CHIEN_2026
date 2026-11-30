@@ -14,7 +14,7 @@ export function RoleFilter({ activeRole, onSelectRole }: RoleFilterProps) {
     <div
       role="group"
       aria-label="Lọc thành viên theo vai trò"
-      className="inline-flex flex-wrap items-center gap-1.5 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xs"
+      className="inline-flex flex-wrap items-center gap-1.5 rounded-2xl border border-slate-800 bg-slate-900/80 p-1.5 shadow-xl backdrop-blur-md"
     >
       {FILTER_OPTIONS.map((role) => {
         const isActive = activeRole === role;
@@ -24,10 +24,10 @@ export function RoleFilter({ activeRole, onSelectRole }: RoleFilterProps) {
             type="button"
             aria-pressed={isActive}
             onClick={() => onSelectRole(role)}
-            className={`min-h-[44px] min-w-[48px] cursor-pointer rounded-xl px-4 py-2 text-sm font-semibold transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
+            className={`min-h-[44px] min-w-[52px] cursor-pointer rounded-xl px-4 py-2 text-sm font-semibold tracking-wide transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
               isActive
-                ? "bg-indigo-600 text-white shadow-sm"
-                : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                ? "bg-gradient-to-r from-cyan-500 to-indigo-600 text-white shadow-md shadow-cyan-500/20"
+                : "text-slate-400 hover:bg-slate-800/80 hover:text-slate-200"
             }`}
           >
             {role}

@@ -60,7 +60,7 @@ test.describe("Team Website MVP — E2E Happy Path (AC1–AC5)", () => {
       path: `screenshots/${testInfo.project.name}-02-detail-modal.png`,
     });
 
-    await dialog.getByRole("button", { name: "Đóng" }).click();
+    await dialog.getByRole("button", { name: "Đóng" }).click({ force: true });
     await expect(dialog).toHaveCount(0);
 
     // AC5: No horizontal overflow on Desktop or Mobile

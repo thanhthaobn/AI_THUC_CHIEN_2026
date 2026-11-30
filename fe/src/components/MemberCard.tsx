@@ -3,27 +3,31 @@ import { Role, TeamMember } from "@/lib/schemas";
 
 const ROLE_STYLES: Record<
   Role,
-  { badge: string; accentBar: string; ring: string }
+  { badge: string; accentBar: string; ring: string; borderGlow: string }
 > = {
   PM: {
-    badge: "bg-amber-50 text-amber-800 border-amber-200",
-    accentBar: "from-amber-400 to-orange-500",
-    ring: "ring-amber-200",
+    badge: "bg-purple-950/70 text-purple-300 border-purple-500/40",
+    accentBar: "from-purple-500 via-indigo-500 to-cyan-500",
+    ring: "ring-purple-400/40",
+    borderGlow: "group-hover:border-purple-400/50",
   },
   BA: {
-    badge: "bg-emerald-50 text-emerald-800 border-emerald-200",
-    accentBar: "from-emerald-400 to-teal-500",
-    ring: "ring-emerald-200",
+    badge: "bg-amber-950/70 text-amber-300 border-amber-500/40",
+    accentBar: "from-amber-500 via-orange-500 to-yellow-500",
+    ring: "ring-amber-400/40",
+    borderGlow: "group-hover:border-amber-400/50",
   },
   FE: {
-    badge: "bg-sky-50 text-sky-800 border-sky-200",
-    accentBar: "from-sky-400 to-indigo-500",
-    ring: "ring-sky-200",
+    badge: "bg-sky-950/70 text-sky-300 border-sky-500/40",
+    accentBar: "from-cyan-400 via-sky-500 to-indigo-500",
+    ring: "ring-sky-400/40",
+    borderGlow: "group-hover:border-sky-400/50",
   },
   BE: {
-    badge: "bg-violet-50 text-violet-800 border-violet-200",
-    accentBar: "from-violet-400 to-purple-500",
-    ring: "ring-violet-200",
+    badge: "bg-emerald-950/70 text-emerald-300 border-emerald-500/40",
+    accentBar: "from-emerald-400 via-teal-500 to-cyan-500",
+    ring: "ring-emerald-400/40",
+    borderGlow: "group-hover:border-emerald-400/50",
   },
 };
 
@@ -38,7 +42,7 @@ export function MemberCard({ member, onSelect }: MemberCardProps) {
   return (
     <article
       onClick={() => onSelect(member)}
-      className="group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs transition duration-200 hover:-translate-y-1 hover:border-indigo-300 hover:shadow-lg hover:shadow-indigo-500/10"
+      className={`group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-slate-800/90 bg-slate-900/60 p-6 shadow-xl backdrop-blur-md transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-cyan-500/10 ${style.borderGlow}`}
     >
       <div
         aria-hidden="true"
@@ -50,52 +54,54 @@ export function MemberCard({ member, onSelect }: MemberCardProps) {
           <img
             src={member.avatarUrl}
             alt={`Ảnh đại diện của ${member.name}`}
-            className={`h-14 w-14 rounded-full bg-slate-100 object-cover ring-2 ${style.ring} ring-offset-2`}
+            className={`h-14 w-14 rounded-full bg-slate-800 object-cover ring-2 ${style.ring} ring-offset-2 ring-offset-slate-900`}
           />
           <span
-            className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-bold tracking-wide ${style.badge}`}
+            className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-bold tracking-wide shadow-xs ${style.badge}`}
           >
             {member.role}
           </span>
         </div>
 
-        <h3 className="mt-5 text-lg font-bold text-slate-900 transition group-hover:text-indigo-600">
+        <h3 className="mt-5 text-lg font-bold text-white transition group-hover:text-cyan-300">
           {member.name}
         </h3>
-        <p className="text-sm font-medium text-indigo-600">
+        <p className="text-sm font-medium text-cyan-400/90">
           {member.roleTitle}
         </p>
 
-        <p className="mt-3 text-sm leading-relaxed text-slate-600">
+        <p className="mt-3 text-sm leading-relaxed text-slate-300 line-clamp-3">
           {member.shortBio}
         </p>
 
         <div className="mt-4 flex flex-wrap gap-1.5">
-          {member.skills.map((skill) => (
+          {member.skills.slice(0, 3).map((skill) => (
             <span
               key={skill}
-              className="rounded-lg border border-slate-200/80 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700"
+              className="inline-flex items-center rounded-lg border border-slate-800 bg-slate-800/60 px-2.5 py-1 text-xs font-medium text-slate-300"
             >
               {skill}
             </span>
           ))}
+          {member.skills.length > 3 && (
+            <span className="inline-flex items-center rounded-lg border border-slate-800 bg-slate-800/30 px-2 py-1 text-xs text-slate-400">
+              +{member.skills.length - 3}
+            </span>
+          )}
         </div>
       </div>
 
-      <div className="mt-6 border-t border-slate-100 pt-4">
+      <div className="mt-6 flex items-center justify-between border-t border-slate-800/80 pt-4">
+        <span className="text-xs font-medium text-slate-400">
+          {member.roleTitle}
+        </span>
         <button
           type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            onSelect(member);
-          }}
-          className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 text-sm font-semibold text-indigo-600 transition hover:text-indigo-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+          tabIndex={-1}
+          className="inline-flex min-h-[44px] items-center gap-1 text-xs font-semibold text-cyan-400 transition group-hover:text-cyan-300"
         >
           <span>Xem chi tiết</span>
-          <ChevronRight
-            className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
-            aria-hidden="true"
-          />
+          <ChevronRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
         </button>
       </div>
     </article>

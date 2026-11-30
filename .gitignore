@@ -4,7 +4,11 @@
 .pnp.js
 
 # Build outputs
-**/.next/
+**/# Python
+__pycache__/
+*.pyc
+
+.next/
 **/out/
 **/build/
 **/dist/
