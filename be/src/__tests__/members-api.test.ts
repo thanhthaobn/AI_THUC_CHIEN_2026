@@ -68,4 +68,28 @@ describe("BE Members Repository & HTTP API", () => {
     expect(notFoundRes.status).toBe(404);
     expect(notFoundRes.body.error).toBe("MEMBER_NOT_FOUND");
   });
+
+  it("GET /openapi.json returns OpenAPI 3.0.3 spec and /docs serves Swagger UI", () => {
+    const specRes = invokeHandler("GET", "/openapi.json");
+    expect(specRes.status).toBe(200);
+    expect(specRes.body.openapi).toBe("3.0.3");
+
+    let statusCode = 200;
+    let html = "";
+    const req = { method: "GET", url: "/docs" } as IncomingMessage;
+    const res = {
+      writeHead(status: number) {
+        statusCode = status;
+        return res;
+      },
+      end(chunk?: string) {
+        if (chunk) html += chunk;
+        return res;
+      },
+    } as unknown as ServerResponse;
+
+    handleRequest(req, res);
+    expect(statusCode).toBe(200);
+    expect(html).toContain("SwaggerUIBundle");
+  });
 });

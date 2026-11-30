@@ -44,7 +44,7 @@ describe("FE Team Website UI", () => {
       expect(screen.getByText("Thanh Thảo")).toBeInTheDocument();
     });
 
-    expect(fetchMock).toHaveBeenCalledWith("http://localhost:4000/api/members");
+    expect(fetchMock).toHaveBeenCalledWith("http://localhost:8080/api/members");
     expect(screen.getByText("Minh Anh")).toBeInTheDocument();
     expect(screen.getByText("Hoàng Nam")).toBeInTheDocument();
     expect(screen.getByText("Tuấn Kiệt")).toBeInTheDocument();

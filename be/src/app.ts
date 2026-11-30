@@ -1,4 +1,5 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
+import { openApiSpec, renderSwaggerHtml } from "./openapi.js";
 import { getMemberById, getMembers, getTeamInfo } from "./repository.js";
 import { RoleSchema } from "./schemas.js";
 
@@ -26,6 +27,19 @@ export function handleRequest(req: IncomingMessage, res: ServerResponse): void {
 
   const url = new URL(req.url ?? "/", "http://localhost");
   const pathname = url.pathname;
+
+  if (req.method === "GET" && pathname === "/openapi.json") {
+    sendJson(res, 200, openApiSpec);
+    return;
+  }
+
+  if (req.method === "GET" && (pathname === "/docs" || pathname === "/swagger")) {
+    res.writeHead(200, {
+      "Content-Type": "text/html; charset=utf-8",
+    });
+    res.end(renderSwaggerHtml());
+    return;
+  }
 
   if (req.method === "GET" && pathname === "/api/health") {
     sendJson(res, 200, { status: "ok" });
