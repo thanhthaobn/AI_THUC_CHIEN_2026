@@ -1,0 +1,123 @@
+{
+  "team": {
+    "name": "AI Thực Chiến Team",
+    "slogan": "Build Fast, Ship Clean — From Idea to Production",
+    "description": "Đội ngũ 4 thành viên cốt lõi (PM, BA, FE, BE) phối hợp chặt chẽ theo chuẩn SDLC hiện đại, tập trung xây dựng sản phẩm web gọn nhẹ, minh bạch và hiệu quả.",
+    "contactEmail": "thanhthao725218@gmail.com"
+  },
+  "members": [
+    {
+      "id": "pm-01",
+      "name": "Thanh Thảo",
+      "role": "PM",
+      "roleTitle": "Product / Project Manager",
+      "avatarUrl": "https://api.dicebear.com/9.x/initials/svg?seed=PM",
+      "shortBio": "Định hướng sản phẩm, quản trị phạm vi MVP và điều phối tiến độ giữa BA, FE, BE để đảm bảo giao hàng đúng hạn.",
+      "skills": [
+        "Product Strategy",
+        "MVP Scoping",
+        "Agile / Scrum",
+        "GitHub Projects",
+        "Risk Management"
+      ],
+      "experience": "Điều phối các dự án phát triển web từ giai đoạn lên ý tưởng, viết PRD, phân rã sprint theo hướng Flow-First đến nghiệm thu sản phẩm.",
+      "featuredProjects": [
+        {
+          "name": "Website Giới Thiệu Team (PM, BA, FE, BE)",
+          "role": "Product & Project Manager",
+          "description": "Chốt phạm vi MVP, phân rã SRS theo open-sdlc-skills và đồng bộ backlog trên GitHub Projects."
+        }
+      ],
+      "contactLinks": {
+        "email": "thanhthao725218@gmail.com",
+        "linkedin": "https://www.linkedin.com/",
+        "github": "https://github.com/thanhthaobn"
+      }
+    },
+    {
+      "id": "ba-01",
+      "name": "Minh Anh",
+      "role": "BA",
+      "roleTitle": "Business Analyst",
+      "avatarUrl": "https://api.dicebear.com/9.x/initials/svg?seed=BA",
+      "shortBio": "Phân tích nghiệp vụ, làm rõ yêu cầu với Stakeholder và chuẩn hóa Acceptance Criteria kiểm thử được.",
+      "skills": [
+        "Requirements Analysis",
+        "SRS / PRD",
+        "User Stories & AC",
+        "Process Modeling",
+        "Stakeholder Alignment"
+      ],
+      "experience": "Chuyển hóa bài toán kinh doanh thành đặc tả kỹ thuật rõ ràng, giảm thiểu sai lệch giữa kỳ vọng Stakeholder và đội kỹ thuật.",
+      "featuredProjects": [
+        {
+          "name": "Website Giới Thiệu Team (PM, BA, FE, BE)",
+          "role": "Business Analyst",
+          "description": "Chuẩn hóa User Story, 5 nhóm Acceptance Criteria (AC1–AC5) và chốt các câu hỏi mở cho giai đoạn MVP."
+        }
+      ],
+      "contactLinks": {
+        "email": "thanhthao725218@gmail.com",
+        "linkedin": "https://www.linkedin.com/",
+        "github": "https://github.com/thanhthaobn"
+      }
+    },
+    {
+      "id": "fe-01",
+      "name": "Hoàng Nam",
+      "role": "FE",
+      "roleTitle": "Frontend Developer",
+      "avatarUrl": "https://api.dicebear.com/9.x/initials/svg?seed=FE",
+      "shortBio": "Phát triển giao diện web hiện đại, tối ưu hiệu năng, responsive mượt mà trên Desktop và Mobile.",
+      "skills": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Zod Validation",
+        "Responsive UI"
+      ],
+      "experience": "Xây dựng các ứng dụng web TypeScript strict mode, chú trọng trải nghiệm người dùng, trạng thái loading/error và khả năng mở rộng component.",
+      "featuredProjects": [
+        {
+          "name": "Website Giới Thiệu Team (PM, BA, FE, BE)",
+          "role": "Frontend Developer",
+          "description": "Triển khai Hero section, lưới 4 thẻ thành viên, bộ lọc vai trò (All/PM/BA/FE/BE) và modal xem chi tiết kết nối Backend API."
+        }
+      ],
+      "contactLinks": {
+        "email": "thanhthao725218@gmail.com",
+        "linkedin": "https://www.linkedin.com/",
+        "github": "https://github.com/thanhthaobn"
+      }
+    },
+    {
+      "id": "be-01",
+      "name": "Tuấn Kiệt",
+      "role": "BE",
+      "roleTitle": "Backend Developer",
+      "avatarUrl": "https://api.dicebear.com/9.x/initials/svg?seed=BE",
+      "shortBio": "Thiết kế Data Model, xây dựng RESTful API ổn định, typed contract và đảm bảo chất lượng bằng kiểm thử tự động.",
+      "skills": [
+        "Node.js / TypeScript",
+        "REST API",
+        "Data Modeling",
+        "SQLite / PostgreSQL",
+        "Unit & Contract Testing"
+      ],
+      "experience": "Thiết kế hệ thống API rõ ràng ở mọi boundary, tách biệt dữ liệu khỏi giao diện và tối ưu hóa độ tin cậy dịch vụ.",
+      "featuredProjects": [
+        {
+          "name": "Website Giới Thiệu Team (PM, BA, FE, BE)",
+          "role": "Backend Developer",
+          "description": "Thiết kế schema TeamMember, cung cấp endpoint GET /api/members và GET /api/members/:id kèm seed data và contract tests."
+        }
+      ],
+      "contactLinks": {
+        "email": "thanhthao725218@gmail.com",
+        "linkedin": "https://www.linkedin.com/",
+        "github": "https://github.com/thanhthaobn"
+      }
+    }
+  ]
+}
