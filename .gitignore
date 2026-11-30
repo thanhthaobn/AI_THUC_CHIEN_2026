@@ -22,5 +22,6 @@ npm-debug.log*
 .DS_Store
 Thumbs.db
 
-# External cloned skills repo
+# External cloned skills repos
 open-sdlc-skills/
+ui-ux-pro-max-skill/
